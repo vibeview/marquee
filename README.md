@@ -218,7 +218,7 @@ jobs:
           node-version: 22
 
       - name: Install the VibeView CLI
-        run: npm install --global --no-audit --no-fund vibeview@0.80.0
+        run: npm install --global --no-audit --no-fund vibeview@0.109.0
 
       - name: Build in the cloud
         id: build
