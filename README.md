@@ -165,6 +165,12 @@ every job on `ubuntu-latest`. VibeView builds the Apple TV app on its cloud
 Mac builders and runs the tests on cloud Apple TV and Android TV devices, so
 no job needs a macOS runner and none boots an emulator.
 
+The shortest way is one step per platform with the
+[VibeView test action](https://github.com/vibeview/test-action):
+`uses: vibeview/test-action@v1` with your token, the `platform` and
+`profile: preview`. The workflow below does the same with plain CLI steps,
+so you can see each one.
+
 CI builds the `preview` profile, not the debug one: a debug build waits for
 Metro, and a CI job has no Metro running.
 
@@ -218,7 +224,7 @@ jobs:
           node-version: 22
 
       - name: Install the VibeView CLI
-        run: npm install --global --no-audit --no-fund vibeview@0.80.0
+        run: npm install --global --no-audit --no-fund vibeview@0.110.0
 
       - name: Build in the cloud
         id: build
